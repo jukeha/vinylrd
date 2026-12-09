@@ -113,23 +113,20 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 
 /* ---------- Alle Platten ---------- */
 .head-pad { padding: 0 calc(16px + var(--sr)) 0 calc(16px + var(--sl)); }
-.pill { flex: none; height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 17px; background: transparent; color: var(--ink); font-size: 15px; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
-.pill .n { font-size: 13px; opacity: .7; font-variant-numeric: tabular-nums; }
-.pill[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: transparent; font-weight: 700; }
 /* filter sheet: sort order and genre */
 .fsheet .sheet-body { padding-top: 4px; }
-.f-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 calc(20px + var(--sr)) 0 calc(20px + var(--sl)); }
-.f-head h2 { margin: 0; font-size: 22px; font-weight: 700; }
+.f-head { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 calc(20px + var(--sr)) 0 calc(20px + var(--sl)); }
+.f-head h2 { flex: 1; margin: 0; font-size: 22px; font-weight: 700; }
 .f-close { width: 44px; height: 44px; flex: none; border: 0; border-radius: 22px; background: var(--field); color: var(--ink); display: grid; place-items: center; }
 .f-label { margin: 18px 0 8px 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.f-list { border-radius: 16px; background: var(--tile); overflow: hidden; }
-.f-list button { width: 100%; min-height: 50px; padding: 0 16px; border: 0; border-top: 1px solid var(--hair); background: transparent; color: var(--ink); font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
-.f-list button:first-child { border-top: 0; }
-.f-list svg.i { color: var(--knob); visibility: hidden; }
-.f-list [aria-checked="true"] svg.i { visibility: visible; }
-.f-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.f-actions { display: flex; gap: 10px; margin-top: 26px; }
-.f-actions > * { flex: 1; }
+.f-seg { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--tile); }
+.f-seg button { flex: 1; min-width: 0; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.f-seg [aria-checked="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+.f-gens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+.f-gen { min-width: 0; min-height: 46px; padding: 0 12px; border: 0; border-top: 1px solid var(--hair); background: transparent; color: var(--ink); font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-align: left; }
+.f-gen .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f-gen .c { flex: none; font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.f-gen[aria-pressed="true"] { color: var(--knob); font-weight: 700; }
 /* coverflow: a scroll track on top (native swipe, momentum, snapping), the covers drawn underneath */
 #v-all:not([hidden]) { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
 .flow { position: relative; flex: 1; min-height: 0; margin-bottom: calc(var(--fab-bottom) + 58px); overflow: hidden; }
@@ -322,7 +319,6 @@ body.kb .searchbar { padding-bottom: 10px; }
     <h1 class="sr">Alle Platten</h1>
     <span class="bar-gap"></span>
     <button class="icon-btn filter-btn" type="button" data-act="filter" aria-haspopup="dialog" aria-label="Sortierung und Genre"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg><span class="dot" id="filterDot" hidden></span></button>
-    <button class="icon-btn" type="button" data-act="setup" aria-label="Discogs-Zugang"><svg class="i" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8"/><path d="m17 6 3 3"/><path d="m14.5 8.5 2.5 2.5"/></svg></button>
     <button class="icon-btn" type="button" data-act="sync" aria-label="Sammlung synchronisieren"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button>
   </header>
   <div class="flow" id="flow">
@@ -419,17 +415,16 @@ body.kb .searchbar { padding-bottom: 10px; }
 
 <section class="sheet fsheet" id="fsheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="fTitle" aria-hidden="true">
   <div class="grabber" aria-hidden="true"></div>
-  <div class="f-head"><h2 id="fTitle">Ansicht</h2><button class="f-close" type="button" data-act="filter-close" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="f-head"><h2 id="fTitle">Ansicht</h2><button class="icon-btn" type="button" data-act="setup" aria-label="Discogs-Zugang"><svg class="i" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8"/><path d="m17 6 3 3"/><path d="m14.5 8.5 2.5 2.5"/></svg></button><button class="f-close" type="button" data-act="filter-close" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="sheet-body">
     <h3 class="f-label" id="fSortLabel">Sortierung</h3>
-    <div class="f-list" id="sorts" role="radiogroup" aria-labelledby="fSortLabel">
-      <button type="button" role="radio" data-sort="added"><span>Zuletzt hinzugefügt</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
-      <button type="button" role="radio" data-sort="artist"><span>Künstler A–Z</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
-      <button type="button" role="radio" data-sort="year"><span>Jahr, neueste zuerst</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+    <div class="f-seg" id="sorts" role="radiogroup" aria-labelledby="fSortLabel">
+      <button type="button" role="radio" data-sort="added">Neueste</button>
+      <button type="button" role="radio" data-sort="artist">Künstler</button>
+      <button type="button" role="radio" data-sort="year">Jahr</button>
     </div>
     <h3 class="f-label" id="fGenreLabel">Genre</h3>
-    <div class="f-chips" id="genres" role="group" aria-labelledby="fGenreLabel"></div>
-    <div class="f-actions"><button class="secondary" type="button" data-act="filter-reset">Zurücksetzen</button><button class="primary" type="button" data-act="filter-close">Fertig</button></div>
+    <div class="f-gens" id="genres" role="group" aria-labelledby="fGenreLabel"></div>
   </div>
 </section>
 
@@ -731,8 +726,8 @@ body.kb .searchbar { padding-bottom: 10px; }
     if (state.genre && !counts.has(state.genre)) state.genre = '';
     el.genres.hidden = !list.length;
     el.genres.innerHTML = [
-      `<button class="pill" type="button" data-genre="" aria-pressed="${!state.genre}">Alle <span class="n">${state.items.length}</span></button>`,
-      ...list.map(([g, n]) => `<button class="pill" type="button" data-genre="${esc(g)}" aria-pressed="${state.genre === g}">${esc(g)} <span class="n">${n}</span></button>`),
+      `<button class="f-gen" type="button" data-genre="" aria-pressed="${!state.genre}"><span class="n">Alle</span><span class="c">${state.items.length}</span></button>`,
+      ...list.map(([g, n]) => `<button class="f-gen" type="button" data-genre="${esc(g)}" aria-pressed="${state.genre === g}"><span class="n">${esc(g)}</span><span class="c">${n}</span></button>`),
     ].join('');
   }
   function sortList(list) {
@@ -1204,12 +1199,11 @@ body.kb .searchbar { padding-bottom: 10px; }
       else show('all');
     }
     else if (act === 'sync') sync();
-    else if (act === 'setup') openSetup();
+    else if (act === 'setup') { closeFilter(); openSetup(); }
     else if (act === 'search') openSearch();
     else if (act === 'random') randomRecord();
     else if (act === 'filter') openFilter(b);
     else if (act === 'filter-close') closeFilter();
-    else if (act === 'filter-reset') { state.sort = 'added'; state.genre = ''; saveUi(); applyView(); }
     else if (act === 'reset') { state.genre = ''; applyView(); }
   });
   // tap the middle cover (or its caption): details; tap a cover at the side: bring it to the middle
@@ -1242,12 +1236,14 @@ body.kb .searchbar { padding-bottom: 10px; }
     if (state.sort === 'year') state.yearDir = -1;
     saveUi();
     applyView();
+    closeFilter();
   });
   el.genres.addEventListener('click', (e) => {
     const b = e.target.closest('[data-genre]');
     if (!b) return;
     state.genre = b.dataset.genre;
     applyView();
+    closeFilter();
   });
 
   function saveUi() { try { writeJSON(KEY.ui, { sort: state.sort, yearDir: state.yearDir }); } catch {} }
