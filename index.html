@@ -188,6 +188,53 @@ body.kb .searchbar { padding-bottom: 10px; }
 .s-field input::placeholder { color: var(--muted); opacity: 1; }
 .s-field input::-webkit-search-cancel-button, .s-field input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
 .s-clear { width: 36px; height: 36px; flex: none; border: 0; border-radius: 18px; background: transparent; color: var(--muted); display: grid; place-items: center; }
+.s-scan { width: 44px; height: 44px; flex: none; border: 0; border-left: 1px solid var(--hair); border-radius: 0 22px 22px 0; background: transparent; color: var(--ink); display: grid; place-items: center; }
+.s-scan svg.i { width: 22px; height: 22px; }
+.s-scanhint { display: flex; align-items: flex-start; gap: 10px; }
+.s-scanhint svg.i { flex: none; width: 20px; height: 20px; color: var(--ink); }
+.credit { margin: 16px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+.credit a { color: var(--muted); text-underline-offset: 2px; }
+/* add a record by barcode */
+.asheet.open { transform: translateY(calc(var(--kb) * -1)); }
+.asheet .sheet-body { padding-top: 14px; }
+.a-back { width: 44px; height: 44px; flex: none; margin-left: -10px; border: 0; border-radius: 22px; background: transparent; color: var(--ink); display: grid; place-items: center; }
+.a-back svg.i { width: 22px; height: 22px; }
+.a-sub { margin: -8px 0 0; font-size: 14px; color: var(--muted); }
+.a-wide { display: flex; width: 100%; }
+.a-big { height: 56px; border-radius: 28px; }
+.a-note { margin: 10px 4px 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.a-text { margin: 14px 0 12px; font-size: 15px; line-height: 1.5; }
+.a-or { display: flex; align-items: center; gap: 12px; margin: 20px 0 14px; font-size: 13px; color: var(--muted); }
+.a-or::before, .a-or::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+.a-label { display: block; margin: 0 0 6px 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.a-num { display: flex; gap: 10px; }
+.a-num input, .a-in { flex: 1; min-width: 0; width: 100%; height: 50px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--ink); font: 17px var(--font); outline: 0; -webkit-appearance: none; appearance: none; }
+.a-num input:focus, .a-in:focus { border-color: var(--ink); }
+.a-in.big { height: 54px; font-size: 22px; font-weight: 600; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.a-err { min-height: 0; margin: 8px 4px 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.a-err:empty { margin: 0; }
+.a-link { display: inline-block; margin-top: 6px; padding: 12px 0; border: 0; background: none; color: var(--muted); font-size: 15px; font-weight: 500; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.a-photo { display: flex; align-items: center; gap: 16px; }
+.a-photo img { flex: none; width: 112px; height: 112px; border-radius: 14px; object-fit: cover; background: var(--tile); }
+.a-photo p { margin: 0; min-width: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.a-ok { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--knob); }
+.a-ok svg.i { width: 17px; height: 17px; stroke-width: 2.6; }
+.a-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.a-busy { display: flex; align-items: center; gap: 12px; margin: 0; padding: 18px 4px; font-size: 15px; color: var(--muted); }
+.a-busy::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--ink); animation: spin 1s linear infinite; }
+.a-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--hair); }
+.a-row { all: unset; box-sizing: border-box; display: flex; align-items: flex-start; gap: 14px; width: 100%; padding: 12px 0; border-top: 1px solid var(--hair); cursor: pointer; }
+.a-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.a-row .cover { width: 64px; flex: none; }
+.a-row .cover .ph { font-size: 9px; padding: 8%; }
+.a-row .s-text small { white-space: normal; line-height: 1.4; margin-top: 4px; }
+.a-row .s-year { font-size: 15px; font-weight: 700; color: var(--ink); }
+.a-row .s-text .a-badge { display: inline-block; width: auto; white-space: nowrap; margin-top: 6px; padding: 3px 9px; border-radius: 10px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink); }
+.a-head { display: flex; align-items: center; gap: 16px; }
+.a-head .cover { width: 120px; flex: none; border-radius: 4px; }
+.a-head h3 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
+.a-head p { margin: 4px 0 0; font-size: 16px; font-weight: 500; color: var(--muted); }
+.asheet .d-group { margin-top: 20px; }
 
 /* ---------- Zufall ---------- */
 
@@ -347,6 +394,8 @@ body.kb .searchbar { padding-bottom: 10px; }
     <p class="s-meta" id="sMeta" aria-live="polite"></p>
     <ul class="s-list" id="sList"></ul>
     <p class="s-hint">Gesucht wird in Künstler, Titel, Label, Katalognummer und Jahr.</p>
+    <p class="s-hint s-scanhint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8"/><path d="M10.5 8v8"/><path d="M13 8v8"/><path d="M17 8v8"/></svg><span>Eine neue Platte? Fotografiere ihren Barcode, dann kommt sie in deine Sammlung.</span></p>
+    <p class="credit" id="sCredit"></p>
     <div class="list-end"></div>
   </div>
   <div class="searchbar" id="searchbar">
@@ -355,6 +404,7 @@ body.kb .searchbar { padding-bottom: 10px; }
       <span class="sr">Sammlung durchsuchen</span>
       <input id="q" type="search" placeholder="Suchen" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
       <button class="s-clear" id="qClear" type="button" aria-label="Suche leeren" hidden><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <button class="s-scan" id="qScan" type="button" data-act="scan" aria-label="Barcode fotografieren und Platte hinzufügen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8"/><path d="M10.5 8v8"/><path d="M13 8v8"/><path d="M17 8v8"/></svg></button>
     </label>
     <button class="knob" type="button" data-act="random" aria-label="Zufällige Platte"></button>
   </div>
@@ -377,6 +427,7 @@ body.kb .searchbar { padding-bottom: 10px; }
     <p class="form-err" id="formErr" role="alert"></p>
     <button class="primary" type="submit">Speichern und laden</button>
     <div><button class="ghost" type="button" id="btnForget" hidden>Token von diesem Gerät entfernen</button></div>
+    <p class="credit" lang="en">This application uses Discogs’ API but is not affiliated with, sponsored or endorsed by Discogs.</p>
   </form>
 </section>
 
@@ -425,7 +476,15 @@ body.kb .searchbar { padding-bottom: 10px; }
     </div>
     <h3 class="f-label" id="fGenreLabel">Genre</h3>
     <div class="f-gens" id="genres" role="group" aria-labelledby="fGenreLabel"></div>
+    <p class="credit" id="fCredit"></p>
   </div>
+</section>
+
+<section class="sheet asheet" id="asheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="aTitle" aria-hidden="true">
+  <div class="grabber" aria-hidden="true"></div>
+  <div class="f-head"><button class="a-back" id="aBack" type="button" data-act="scan-back" aria-label="Zurück" hidden><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="aTitle">Platte hinzufügen</h2><button class="f-close" type="button" data-act="scan-close" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="sheet-body" id="aBody" aria-live="polite"></div>
+  <input type="file" id="scanFile" accept="image/*" capture="environment" hidden>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -479,6 +538,8 @@ body.kb .searchbar { padding-bottom: 10px; }
     setupForm: $('#setupForm'), fUser: $('#fUser'), fToken: $('#fToken'), formErr: $('#formErr'), forget: $('#btnForget'), setupBack: $('#setupBack'),
     syncSketch: $('#syncSketch'), syncCount: $('#syncCount'), syncBar: $('#syncBar span'), syncPage: $('#syncPage'),
     fab: $('#fab'), backdrop: $('#backdrop'), sheet: $('#sheet'), sheetBody: $('#sheetBody'), toast: $('#toast'),
+    asheet: $('#asheet'), aBody: $('#aBody'), aTitle: $('#aTitle'), aBack: $('#aBack'), scanFile: $('#scanFile'),
+    sCredit: $('#sCredit'), fCredit: $('#fCredit'),
   };
   for (const img of document.querySelectorAll('img[data-sketch]')) img.src = SKETCH_SRC;
 
@@ -556,26 +617,29 @@ body.kb .searchbar { padding-bottom: 10px; }
   function withToken(url, token) {
     return url + (url.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(token);
   }
-  async function api(url, auth, attempt = 0) {
+  async function api(url, auth, attempt = 0, method = 'GET') {
     if (!url.startsWith(API + '/')) throw new ApiError('badurl');   // the token only ever goes to api.discogs.com
     let res;
     try {
       res = state.authMode === 'query'
-        ? await fetch(withToken(url, auth.token), { cache: 'no-store' })
-        : await fetch(url, { cache: 'no-store', headers: { Authorization: `Discogs token=${auth.token}` } });
+        ? await fetch(withToken(url, auth.token), { method, cache: 'no-store' })
+        : await fetch(url, { method, cache: 'no-store', headers: { Authorization: `Discogs token=${auth.token}` } });
     } catch (err) {
       if (!navigator.onLine) throw new ApiError('offline');
+      // A write may have reached Discogs even though the answer got lost: never send it twice.
+      if (method !== 'GET') throw new ApiError('unsure');
       // A TypeError while online usually means the browser blocked the header (CORS preflight).
       // Discogs also accepts the token as a query parameter, which needs no preflight.
-      if (state.authMode === 'header') { state.authMode = 'query'; return api(url, auth, attempt); }
+      if (state.authMode === 'header') { state.authMode = 'query'; return api(url, auth, attempt, method); }
       throw new ApiError('network');
     }
     if (res.status === 429 && attempt < 4) {
       if (state.syncing) el.syncPage.textContent = 'Discogs bremst kurz, gleich geht es weiter …';
       await sleep(3000 * 2 ** attempt);
-      return api(url, auth, attempt + 1);
+      return api(url, auth, attempt + 1, method);
     }
     if (!res.ok) throw new ApiError('http', res.status);
+    if (method !== 'GET') { try { return await res.json(); } catch { return {}; } }
     return res.json();
   }
   function errorText(e) {
@@ -715,7 +779,20 @@ body.kb .searchbar { padding-bottom: 10px; }
     updateHome();
     if (state.q) runSearch();
   }
+  function collectionUrl() {
+    const a = loadAuth() || readJSON(KEY.auth) || {};
+    return a.user ? `https://www.discogs.com/user/${encodeURIComponent(a.user)}/collection` : 'https://www.discogs.com/';
+  }
+  function credit(url) {
+    return `<a href="${esc(url)}" target="_blank" rel="noopener" lang="en">Data provided by Discogs.</a>`;
+  }
+  function updateCredits() {
+    const html = state.items.length ? credit(collectionUrl()) : '';
+    el.sCredit.innerHTML = html;
+    el.fCredit.innerHTML = html;
+  }
   function updateHome() {
+    updateCredits();
     const n = state.items.length;
     el.homeCount.textContent = n ? `${n} Platten` : (loadAuth() ? 'Noch keine Platten geladen' : '');
   }
@@ -1072,7 +1149,8 @@ body.kb .searchbar { padding-bottom: 10px; }
       </div>
       <section class="d-sec"><h3>Details</h3>${rows(facts)}</section>
       ${personal}
-      <section class="d-sec"><h3>Tracklist</h3><div id="tracks"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div></section>`;
+      <section class="d-sec"><h3>Tracklist</h3><div id="tracks"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div></section>
+      ${r.id ? `<p class="credit">${credit(`https://www.discogs.com/release/${encodeURIComponent(r.id)}`)}</p>` : ''}`;
   }
   // Group by Discogs headings; without headings, by the side letter of the position (A1, A2 -> Seite A).
   // Suites (index tracks) appear as a small label above their sub-tracks.
@@ -1144,6 +1222,416 @@ body.kb .searchbar { padding-bottom: 10px; }
     loadTracks(r);
   }
 
+
+  // ---------- Barcode reading ----------
+  // EAN-13 and UPC-A (= EAN-13 with a leading 0) from one photo: the phone's own detector first
+  // (Android Chrome has one), otherwise scan lines across the picture in both directions.
+  const EAN_L = ['3211', '2221', '2122', '1411', '1132', '1231', '1114', '1312', '1213', '3112'].map((s) => [...s].map(Number));
+  const EAN_G = EAN_L.map((w) => w.slice().reverse());
+  const EAN_FIRST = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'];
+  function eanValid(s) {
+    if (!/^\d{13}$/.test(s)) return false;
+    let sum = 0;
+    for (let i = 0; i < 12; i++) sum += Number(s[i]) * (i % 2 ? 3 : 1);
+    return (10 - (sum % 10)) % 10 === Number(s[12]);
+  }
+  function matchDigit(w, table) {
+    const tot = w[0] + w[1] + w[2] + w[3];
+    let best = -1, bestErr = 1e9;
+    for (let d = 0; d < 10; d++) {
+      const p = table[d];
+      let err = 0;
+      for (let k = 0; k < 4; k++) err += Math.abs((w[k] * 7) / tot - p[k]);
+      if (err < bestErr) { bestErr = err; best = d; }
+    }
+    return [best, bestErr];
+  }
+  // runs: [dark, length] alternating; looks for start guard, 6 digits, middle guard, 6 digits, end guard
+  function findEan(runs) {
+    for (let i = 1; i + 59 <= runs.length; i++) {
+      if (!runs[i][0]) continue;
+      const w = [];
+      let total = 0;
+      for (let k = 0; k < 59; k++) { w.push(runs[i + k][1]); total += runs[i + k][1]; }
+      const u = total / 95;
+      if (runs[i - 1][1] < u * 3) continue;                       // quiet zone before the bars
+      const guard = (a, b) => { for (let k = a; k < b; k++) if (w[k] < u * 0.4 || w[k] > u * 1.9) return false; return true; };
+      if (!guard(0, 3) || !guard(27, 32) || !guard(56, 59)) continue;
+      let left = '', parity = '', right = '', bad = false;
+      for (let d = 0; d < 6 && !bad; d++) {
+        const q = w.slice(3 + d * 4, 7 + d * 4);
+        const [dl, el1] = matchDigit(q, EAN_L), [dg, eg] = matchDigit(q, EAN_G);
+        if (Math.min(el1, eg) > 2.4) bad = true;
+        else if (el1 <= eg) { left += dl; parity += 'L'; } else { left += dg; parity += 'G'; }
+      }
+      if (bad) continue;
+      const first = EAN_FIRST.indexOf(parity);
+      if (first < 0) continue;
+      for (let d = 0; d < 6 && !bad; d++) {
+        const [dr, er] = matchDigit(w.slice(32 + d * 4, 36 + d * 4), EAN_L);
+        if (er > 2.4) bad = true; else right += dr;
+      }
+      if (bad) continue;
+      const code = first + left + right;
+      if (eanValid(code)) return code;
+    }
+    return null;
+  }
+  function decodeLine(v) {
+    const n = v.length, R = Math.max(8, Math.round(n / 30));
+    const bits = new Uint8Array(n);
+    let dark = 0;
+    for (let i = 0; i < n; i++) {
+      let lo = 255, hi = 0;
+      const a = Math.max(0, i - R), b = Math.min(n - 1, i + R);
+      for (let j = a; j <= b; j++) { const x = v[j]; if (x < lo) lo = x; if (x > hi) hi = x; }
+      if (hi - lo >= 28) dark = v[i] < (hi + lo) / 2 ? 1 : 0;      // flat stretches keep the last state
+      bits[i] = dark;
+    }
+    const runs = [];
+    let cur = bits[0], len = 0;
+    for (let i = 0; i < n; i++) {
+      if (bits[i] === cur) len++;
+      else { runs.push([cur, len]); cur = bits[i]; len = 1; }
+    }
+    runs.push([cur, len]);
+    return findEan(runs) || findEan(runs.slice().reverse());   // upside down
+  }
+  function scanGray(g, w, h) {
+    const votes = new Map();
+    for (const horizontal of [true, false]) {
+      const len = horizontal ? w : h, across = horizontal ? h : w;
+      const line = new Float32Array(len);
+      for (let f = 0.1; f <= 0.901; f += 0.025) {
+        const p = Math.min(across - 2, Math.max(1, Math.round(across * f)));
+        for (let k = 0; k < len; k++) {
+          line[k] = horizontal
+            ? (g[(p - 1) * w + k] + g[p * w + k] + g[(p + 1) * w + k]) / 3
+            : (g[k * w + p - 1] + g[k * w + p] + g[k * w + p + 1]) / 3;
+        }
+        const code = decodeLine(line);
+        if (code) {
+          const n = (votes.get(code) || 0) + 1;
+          votes.set(code, n);
+          if (n >= 3) return code;
+        }
+      }
+    }
+    let best = null, bestN = 0;
+    for (const [code, n] of votes) if (n > bestN) { best = code; bestN = n; }
+    return best;
+  }
+  function decodeImage(img) {
+    const W0 = img.naturalWidth || img.width, H0 = img.naturalHeight || img.height;
+    if (!W0 || !H0) return null;
+    // the whole photo, then its middle at a higher resolution (for small or distant barcodes)
+    const tries = [[0, 0, W0, H0], [W0 * 0.2, H0 * 0.2, W0 * 0.6, H0 * 0.6]];
+    for (const [sx, sy, sw, sh] of tries) {
+      const scale = Math.min(1, 1400 / Math.max(sw, sh));
+      const w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d', { willReadFrequently: true });
+      cx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      const px = cx.getImageData(0, 0, w, h).data;
+      const g = new Uint8ClampedArray(w * h);
+      for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = (px[j] * 77 + px[j + 1] * 150 + px[j + 2] * 29) >> 8;
+      const code = scanGray(g, w, h);
+      if (code) return code;
+    }
+    return null;
+  }
+  async function detectNative(img) {
+    if (!('BarcodeDetector' in window)) return null;
+    try {
+      const have = await window.BarcodeDetector.getSupportedFormats();
+      const formats = ['ean_13', 'upc_a', 'ean_8'].filter((f) => have.includes(f));
+      if (!formats.length) return null;
+      const found = await new window.BarcodeDetector({ formats }).detect(img);
+      for (const f of found) {
+        let v = String(f.rawValue || '').replace(/\D/g, '');
+        if (v.length === 12) v = '0' + v;
+        if ((v.length === 13 && eanValid(v)) || v.length === 8) return v;
+      }
+    } catch {}
+    return null;
+  }
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+  async function readBarcode(img) {
+    return (await detectNative(img)) || decodeImage(img);
+  }
+  // 8, 12 or 13 digits; 12 and 13 must have a fitting check digit
+  function cleanCode(s) {
+    const v = String(s || '').replace(/[\s-]/g, '');
+    if (!/^\d+$/.test(v)) return { err: 'Bitte nur Ziffern eingeben.' };
+    if (v.length === 8) return { v };
+    if (v.length === 12 || v.length === 13) {
+      return eanValid(v.length === 12 ? '0' + v : v) ? { v } : { err: 'Die letzte Ziffer passt nicht zu den anderen. Prüfe die Nummer auf der Hülle.' };
+    }
+    return { err: 'Ein Barcode hat 12 oder 13 Ziffern.' };
+  }
+  const showCode = (v) => (v.length === 13 ? `${v[0]} ${v.slice(1, 7)} ${v.slice(7)}` : v.length === 12 ? `${v[0]} ${v.slice(1, 6)} ${v.slice(6, 11)} ${v[11]}` : v);
+
+  // ---------- Add a record (Discogs search, then add to folder 1) ----------
+  const ICON_CAMERA = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.2"/></svg>';
+  const ICON_CHECK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  const ICON_SEARCH = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
+  const ICON_PLUS = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  const scan = { step: 'start', code: '', text: '', photo: '', query: null, results: [], pick: null, from: 'start', err: '', token: 0 };
+  function revokePhoto() {
+    if (scan.photo) URL.revokeObjectURL(scan.photo);
+    scan.photo = '';
+  }
+  function pressing(x) {
+    const t = String(x.title || '');
+    const cut = t.indexOf(' - ');
+    const id = Number(x.id);
+    return {
+      id,
+      a: cut > 0 ? cleanName(t.slice(0, cut)) : '',
+      t: cut > 0 ? t.slice(cut + 3) : t,
+      y: Number(x.year) || 0,
+      land: String(x.country || ''),
+      f: uniq((Array.isArray(x.format) ? x.format : []).map(String)).join(', '),
+      l: uniq((Array.isArray(x.label) ? x.label : []).map(cleanName)).slice(0, 2).join(', '),
+      c: /^none$/i.test(String(x.catno || '')) ? '' : String(x.catno || ''),
+      img: goodImg(x.cover_image) || goodImg(x.thumb),
+      thumb: goodImg(x.thumb) || goodImg(x.cover_image),
+      owned: state.items.some((r) => Number(r.id) === id),
+    };
+  }
+  function scanHTML() {
+    const s = scan, err = `<p class="a-err" id="aErr" role="alert">${esc(s.err)}</p>`;
+    const photo = s.photo ? `<img src="${esc(s.photo)}" alt="Dein Foto">` : '';
+    switch (s.step) {
+      case 'start': return `
+        <button class="primary a-wide a-big" type="button" data-act="scan-photo">${ICON_CAMERA}Barcode fotografieren</button>
+        <p class="a-note">Die Kamera öffnet sich. Fotografiere den Barcode, meist hinten auf der Hülle.</p>
+        <div class="a-or" aria-hidden="true">oder</div>
+        <form class="a-form" data-kind="barcode" novalidate>
+          <label class="a-label" for="aNum">Barcode-Nummer eintippen</label>
+          <div class="a-num"><input id="aNum" name="v" type="text" inputmode="numeric" autocomplete="off" placeholder="12 oder 13 Ziffern" value="${esc(s.code)}"><button class="secondary" type="submit">Suchen</button></div>
+        </form>${err}
+        <button class="a-link" type="button" data-act="scan-text">Kein Barcode? Mit Katalognummer oder Titel suchen</button>`;
+      case 'text': return `
+        <form class="a-form" data-kind="text" novalidate>
+          <label class="a-label" for="aTxt">Katalognummer, Künstler oder Titel</label>
+          <div class="a-num"><input id="aTxt" name="v" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. NW-21 oder Hafenlicht" value="${esc(s.text)}"><button class="secondary" type="submit">Suchen</button></div>
+        </form>${err}
+        <p class="a-note">Am genauesten ist die Katalognummer vom Rücken oder vom Etikett.</p>`;
+      case 'reading': return `<div class="a-photo">${photo}<p class="a-busy">Barcode wird gelesen …</p></div>`;
+      case 'read': return `
+        <div class="a-photo">${photo}<div><p class="a-ok">${ICON_CHECK}Barcode gelesen</p><p>Stimmt die Nummer mit der auf der Hülle überein?</p></div></div>
+        <form class="a-form" data-kind="barcode" novalidate>
+          <label class="a-label" for="aNum" style="margin-top: 20px">Barcode-Nummer</label>
+          <input class="a-in big" id="aNum" name="v" type="text" inputmode="numeric" autocomplete="off" value="${esc(showCode(s.code))}">
+          ${err}
+          <div class="a-stack"><button class="primary a-wide" type="submit">${ICON_SEARCH}Bei Discogs suchen</button>
+          <button class="secondary a-wide" type="button" data-act="scan-photo">${ICON_CAMERA}Neues Foto</button></div>
+        </form>`;
+      case 'unreadable': return `
+        <div class="a-photo">${photo}<p>Im Foto ist kein Barcode zu lesen. Halte das Handy gerade und nah an die Striche, mit genug Licht.</p></div>
+        <div class="a-stack"><button class="primary a-wide" type="button" data-act="scan-photo">${ICON_CAMERA}Nochmal fotografieren</button>
+        <button class="secondary a-wide" type="button" data-act="scan-start">Nummer eintippen</button></div>`;
+      case 'searching': return `<p class="a-busy">Suche bei Discogs …</p>`;
+      case 'results': {
+        const q = s.query || {};
+        const what = q.kind === 'barcode' ? `für Barcode ${esc(showCode(q.value))}` : `für „${esc(q.value)}“`;
+        const page = `https://www.discogs.com/search/?q=${encodeURIComponent(q.value)}&type=release`;
+        if (!s.results.length) return `
+          <p class="a-sub">${what}</p>
+          <p class="a-text">Discogs kennt dazu keine Platte.${q.kind === 'barcode' ? ' Manche Pressungen sind dort ohne Barcode eingetragen.' : ''}</p>
+          <div class="a-stack">${q.kind === 'barcode' ? '<button class="primary a-wide" type="button" data-act="scan-text">Mit Katalognummer oder Titel suchen</button>' : ''}
+          <button class="secondary a-wide" type="button" data-act="scan-back">${q.kind === 'barcode' ? 'Nummer prüfen' : 'Anders suchen'}</button></div>`;
+        return `
+          <p class="a-sub">${what}</p>
+          <p class="a-text">Wähle die Pressung, die du in der Hand hast. Katalognummer und Land stehen meist auf der Rückseite oder dem Etikett.</p>
+          <ul class="a-list">${s.results.map((p, i) => `<li><button class="a-row" type="button" data-pick="${i}">${coverHTML({ id: p.id, t: p.t, img: p.thumb, a: p.a }, false)}
+            <span class="s-text"><b>${esc(p.t)}</b><span>${esc(p.a)}</span><small>${esc([p.l, p.c].filter(Boolean).join(', '))}<br>${esc([p.f, p.land].filter(Boolean).join(', '))}</small>${p.owned ? '<span class="a-badge">In deiner Sammlung</span>' : ''}</span>
+            <span class="s-year">${p.y || ''}</span></button></li>`).join('')}</ul>
+          ${q.kind === 'barcode' ? '<button class="a-link" type="button" data-act="scan-text">Nicht dabei? Mit Katalognummer oder Titel suchen</button>' : ''}
+          <p class="credit">${credit(page)}</p>`;
+      }
+      case 'confirm':
+      case 'adding': {
+        const p = s.pick;
+        const rows = [['Label', p.l], ['Katalognummer', p.c], ['Format', p.f], ['Land', p.land], ['Jahr', p.y || '']].filter(([, v]) => v !== '' && v != null);
+        const busy = s.step === 'adding';
+        return `
+          <div class="a-head">${coverHTML({ id: p.id, t: p.t, img: p.img, a: p.a }, false, 'Cover von ' + p.t)}<div><h3>${esc(p.t)}</h3><p>${esc(p.a)}</p></div></div>
+          <div class="d-group">${rows.map(([k, v]) => `<div class="d-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('')}</div>
+          ${p.owned ? '<p class="a-note">Diese Pressung ist schon in deiner Sammlung. Hinzufügen legt ein zweites Exemplar an.</p>' : ''}
+          <p class="a-note">Sie kommt in deine Discogs-Sammlung, in den Ordner „Uncategorized“. Zustand und Notizen trägst du danach auf discogs.com ein.</p>
+          ${err}
+          <div class="a-stack">${busy ? '<p class="a-busy">Wird hinzugefügt …</p>' : `<button class="primary a-wide a-big" type="button" data-act="scan-add">${ICON_PLUS}Zur Sammlung hinzufügen</button>`}</div>
+          <p class="credit">${credit(`https://www.discogs.com/release/${encodeURIComponent(p.id)}`)}</p>`;
+      }
+    }
+    return '';
+  }
+  function renderScan() {
+    const s = scan;
+    const titles = { start: 'Platte hinzufügen', text: 'Platte suchen', reading: 'Platte hinzufügen', read: 'Platte hinzufügen', unreadable: 'Nicht erkannt',
+      searching: 'Platte hinzufügen', confirm: 'Hinzufügen?', adding: 'Hinzufügen?' };
+    el.aTitle.textContent = s.step === 'results'
+      ? (s.results.length ? `${s.results.length} ${s.results.length === 1 ? 'Pressung' : 'Pressungen'}` : 'Nichts gefunden')
+      : titles[s.step] || 'Platte hinzufügen';
+    el.aBack.hidden = !['text', 'results', 'confirm'].includes(s.step);
+    el.aBody.innerHTML = scanHTML();
+    el.aBody.scrollTop = 0;
+  }
+  function scanGo(step) {
+    scan.step = step;
+    scan.err = '';
+    renderScan();
+  }
+  function scanOpen() {
+    return el.asheet.classList.contains('open');
+  }
+  function openScan(opener) {
+    if (!loadAuth()) { toast('Verbinde zuerst dein Discogs-Konto.'); openSetup(); return; }
+    if (document.activeElement === el.q) el.q.blur();
+    revokePhoto();
+    Object.assign(scan, { step: 'start', code: '', text: '', query: null, results: [], pick: null, from: 'start', err: '' });
+    scan.token += 1;
+    renderScan();
+    el.asheet._opener = opener || null;
+    lockScroll();
+    el.backdrop.classList.add('show');
+    el.asheet.classList.add('open');
+    el.asheet.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => el.asheet.focus({ preventScroll: true }));
+  }
+  function closeScan() {
+    if (!scanOpen()) return;
+    scan.token += 1;                       // answers that arrive later are ignored
+    el.asheet.classList.remove('open');
+    el.asheet.setAttribute('aria-hidden', 'true');
+    el.backdrop.classList.remove('show');
+    unlockScroll();
+    if (document.activeElement && el.asheet.contains(document.activeElement)) document.activeElement.blur();
+    setTimeout(revokePhoto, 500);
+    const o = el.asheet._opener;
+    if (o && o.isConnected && o.tagName !== 'INPUT') o.focus({ preventScroll: true });
+  }
+  function scanBack() {
+    if (scan.step === 'confirm') scanGo('results');
+    else if (scan.step === 'results') scanGo(scan.from);
+    else scanGo('start');
+  }
+  async function onPhoto() {
+    const file = el.scanFile.files && el.scanFile.files[0];
+    el.scanFile.value = '';
+    if (!file || !scanOpen()) return;
+    revokePhoto();
+    scan.photo = URL.createObjectURL(file);
+    const my = ++scan.token;
+    scanGo('reading');
+    let code = null;
+    try { code = await readBarcode(await loadImage(scan.photo)); } catch {}
+    if (my !== scan.token) return;
+    if (code) { scan.code = code; scanGo('read'); } else scanGo('unreadable');
+  }
+  async function scanSearch(kind, value) {
+    const auth = loadAuth();
+    if (!auth) { closeScan(); openSetup(); return; }
+    const back = scan.step === 'text' ? 'text' : scan.step === 'read' ? 'read' : 'start';
+    if (!navigator.onLine) { scan.err = errorText(new ApiError('offline')); renderScan(); return; }
+    const my = ++scan.token;
+    scan.from = back;
+    scan.query = { kind, value };
+    scanGo('searching');
+    try {
+      const ask = (field, v) => api(`${API}/database/search?type=release&per_page=50&${field}=${encodeURIComponent(v)}`, auth);
+      let j = await ask(kind === 'barcode' ? 'barcode' : 'q', value);
+      let found = (j.results || []).filter((x) => x && x.id);
+      if (!found.length && kind === 'barcode') {
+        // UPC-A printed with 12 digits, read as EAN-13 with a leading 0 (and the other way round)
+        const alt = value.length === 13 && value[0] === '0' ? value.slice(1) : value.length === 12 ? '0' + value : '';
+        if (alt) { j = await ask('barcode', alt); found = (j.results || []).filter((x) => x && x.id); }
+      }
+      if (my !== scan.token) return;
+      scan.results = uniq(found.map((x) => Number(x.id))).map((id) => pressing(found.find((x) => Number(x.id) === id)));
+      scanGo('results');
+    } catch (e) {
+      if (my !== scan.token) return;
+      scan.step = back;
+      scan.err = e.status === 401 ? 'Discogs hat den Token abgelehnt. Prüfe ihn über den Schlüssel in „Ansicht“.' : errorText(e);
+      renderScan();
+    }
+  }
+  function addErrorText(e) {
+    if (e.kind === 'unsure') return 'Die Verbindung zu Discogs ist abgebrochen. Ob die Platte dazugekommen ist, siehst du nach dem nächsten Synchronisieren.';
+    if (e.status === 401 || e.status === 403) return 'Discogs hat das Hinzufügen abgelehnt. Gehört der Token zu diesem Benutzernamen?';
+    return 'Die Platte wurde nicht hinzugefügt. ' + errorText(e);
+  }
+  async function scanAdd() {
+    const p = scan.pick, auth = loadAuth();
+    if (!p || !auth || scan.step === 'adding') return;
+    if (!navigator.onLine) { scan.err = errorText(new ApiError('offline')); renderScan(); return; }
+    scanGo('adding');
+    const base = `${API}/users/${encodeURIComponent(auth.user)}`;
+    try {
+      await api(`${base}/collection/folders/1/releases/${encodeURIComponent(p.id)}`, auth, 0, 'POST');
+    } catch (e) {
+      if (!scanOpen()) return;
+      scan.step = 'confirm';
+      scan.err = addErrorText(e);
+      renderScan();
+      return;
+    }
+    // only the new copy, as the collection lists it (instance, date added, genres)
+    let item = null;
+    try {
+      const j = await api(`${base}/collection/releases/${encodeURIComponent(p.id)}`, auth);
+      const list = (j.releases || []).slice().sort((a, b) => (Date.parse(b.date_added) || 0) - (Date.parse(a.date_added) || 0) || (b.instance_id || 0) - (a.instance_id || 0));
+      if (list[0]) item = compact(list[0]);
+    } catch {}
+    if (!item) {
+      item = { k: Date.now(), id: p.id, u: `${API}/releases/${p.id}`, a: p.a, t: p.t, y: p.y, l: p.l, c: p.c, f: p.f, g: [], s: [], img: p.img, d: new Date().toISOString(), r: 0, n: [] };
+    }
+    const data = state.data || { v: 1, user: auth.user, syncedAt: 0, fields: {}, items: [] };
+    data.items = [item, ...(data.items || []).filter((r) => r.k !== item.k)];
+    if (state.genre && !(item.g || []).includes(state.genre)) state.genre = '';
+    setData(data);
+    const saved = persistData(data);
+    closeScan();
+    const at = state.view.findIndex((r) => r.k === item.k);
+    if (viewNow !== 'all') show('all');
+    requestAnimationFrame(() => requestAnimationFrame(() => flowOpen(Math.max(0, at))));
+    toast(saved ? `${item.t} ist jetzt in deiner Sammlung.` : `${item.t} ist in deiner Sammlung. ${errorText(new ApiError('quota'))}`, saved ? 3600 : 6000);
+  }
+  el.scanFile.addEventListener('change', onPhoto);
+  el.aBody.addEventListener('submit', (e) => {
+    const f = e.target.closest('form.a-form');
+    if (!f) return;
+    e.preventDefault();
+    const raw = f.elements.v.value;
+    if (f.dataset.kind === 'text') {
+      scan.text = raw.trim();
+      if (!scan.text) { scan.err = 'Gib eine Katalognummer, einen Künstler oder einen Titel ein.'; renderScan(); return; }
+      scanSearch('text', scan.text);
+      return;
+    }
+    const c = cleanCode(raw);
+    if (c.err) { scan.code = raw.replace(/[\s-]/g, ''); scan.err = c.err; renderScan(); const i = $('#aNum', el.aBody); if (i) i.focus(); return; }
+    scan.code = c.v;
+    scanSearch('barcode', c.v);
+  });
+  el.aBody.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-pick]');
+    if (!b) return;
+    scan.pick = scan.results[Number(b.dataset.pick)];
+    if (scan.pick) scanGo('confirm');
+  });
+
   // ---------- Setup ----------
   function openSetup(push = true) {
     const auth = readJSON(KEY.auth) || {};
@@ -1205,6 +1693,13 @@ body.kb .searchbar { padding-bottom: 10px; }
     else if (act === 'filter') openFilter(b);
     else if (act === 'filter-close') closeFilter();
     else if (act === 'reset') { state.genre = ''; applyView(); }
+    else if (act === 'scan') openScan(b);
+    else if (act === 'scan-close') closeScan();
+    else if (act === 'scan-back') scanBack();
+    else if (act === 'scan-photo') el.scanFile.click();      // same tap: iOS opens the camera
+    else if (act === 'scan-start') { scanGo('start'); const i = $('#aNum', el.aBody); if (i) i.focus(); }
+    else if (act === 'scan-text') { scanGo('text'); const i = $('#aTxt', el.aBody); if (i) i.focus(); }
+    else if (act === 'scan-add') scanAdd();
   });
   // tap the middle cover (or its caption): details; tap a cover at the side: bring it to the middle
   el.flowTrack.addEventListener('scroll', flowSchedule, { passive: true });
@@ -1259,11 +1754,16 @@ body.kb .searchbar { padding-bottom: 10px; }
   el.qClear.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the keyboard open
   el.qClear.addEventListener('click', () => { el.q.value = ''; state.q = ''; el.qClear.hidden = true; runSearch(); el.q.focus(); });
 
-  el.backdrop.addEventListener('click', () => { if (el.fsheet.classList.contains('open')) closeFilter(); else closeSheet(); });
+  el.backdrop.addEventListener('click', () => {
+    if (scanOpen()) { if (scan.step !== 'adding') closeScan(); }
+    else if (el.fsheet.classList.contains('open')) closeFilter();
+    else closeSheet();
+  });
   $('.sheet-close', el.sheet).addEventListener('click', closeSheet);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (el.fsheet.classList.contains('open')) closeFilter();
+    if (scanOpen()) { if (scan.step !== 'adding') closeScan(); }
+    else if (el.fsheet.classList.contains('open')) closeFilter();
     else if (el.sheet.classList.contains('open')) closeSheet();
     else if (!['home', 'sync'].includes(viewNow) && !(viewNow === 'setup' && !loadAuth())) back();
   });
