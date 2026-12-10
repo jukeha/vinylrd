@@ -321,9 +321,9 @@ body.kb .searchbar { padding-bottom: 10px; }
 @keyframes pulse { to { opacity: .45; } }
 
 /* ---------- toast ---------- */
-.sheet-trash { position: absolute; top: 12px; right: calc(66px + var(--sr)); z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 22px; background: rgba(0,0,0,.3); color: #fff; display: grid; place-items: center; }
-.sheet-trash[hidden] { display: none; }
-.sheet-trash svg.i { width: 19px; height: 19px; }
+.d-remove { display: flex; justify-content: center; margin-top: 30px; }
+.d-trash { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 22px; background: transparent; color: var(--ink); display: grid; place-items: center; }
+.d-trash svg.i { width: 19px; height: 19px; }
 /* remove one copy */
 .r-scrim { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .25s; }
 .r-scrim.show { opacity: 1; pointer-events: auto; }
@@ -484,7 +484,6 @@ body.kb .searchbar { padding-bottom: 10px; }
 <section class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
   <div class="grabber" aria-hidden="true"></div>
   <button class="sheet-close" type="button" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  <button class="sheet-trash" id="dTrash" type="button" data-act="remove" aria-label="Dieses Exemplar entfernen" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6 18 20a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
   <div class="sheet-body" id="sheetBody"></div>
 </section>
 
@@ -569,7 +568,7 @@ body.kb .searchbar { padding-bottom: 10px; }
     setupForm: $('#setupForm'), fUser: $('#fUser'), fToken: $('#fToken'), formErr: $('#formErr'), forget: $('#btnForget'), setupBack: $('#setupBack'),
     syncSketch: $('#syncSketch'), syncCount: $('#syncCount'), syncBar: $('#syncBar span'), syncPage: $('#syncPage'),
     fab: $('#fab'), backdrop: $('#backdrop'), sheet: $('#sheet'), sheetBody: $('#sheetBody'), toast: $('#toast'),
-    dTrash: $('#dTrash'), rsheet: $('#rsheet'), rBody: $('#rBody'), rScrim: $('#rScrim'), srStatus: $('#srStatus'),
+    rsheet: $('#rsheet'), rBody: $('#rBody'), rScrim: $('#rScrim'), srStatus: $('#srStatus'),
     asheet: $('#asheet'), aBody: $('#aBody'), aTitle: $('#aTitle'), aBack: $('#aBack'), scanFile: $('#scanFile'),
     sCredit: $('#sCredit'), fCredit: $('#fCredit'),
   };
@@ -790,7 +789,9 @@ body.kb .searchbar { padding-bottom: 10px; }
       setData(data);
       const saved = persistData(data);
       ok = true;
-      toast(saved ? `${items.length} Platten synchronisiert.` : errorText(new ApiError('quota')), saved ? 2600 : 6000);
+      // no notice when it worked (the collection is on screen); screen readers still hear it
+      if (saved) announce(`${items.length} Platten synchronisiert.`);
+      else toast(errorText(new ApiError('quota')), 6000);
     } catch (e) {
       toast(errorText(e), 6000);
       state.syncing = false;
@@ -1196,6 +1197,7 @@ body.kb .searchbar { padding-bottom: 10px; }
       <section class="d-sec"><h3>Details</h3>${rows(facts)}</section>
       ${personal}
       <section class="d-sec"><h3>Tracklist</h3><div id="tracks"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div></section>
+      ${r.k && r.id && loadAuth() ? `<div class="d-remove"><button class="d-trash" id="dTrash" type="button" data-act="remove" aria-label="Dieses Exemplar entfernen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6 18 20a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>` : ''}
       ${r.id ? `<p class="credit">${credit(`https://www.discogs.com/release/${encodeURIComponent(r.id)}`)}</p>` : ''}`;
   }
   // Group by Discogs headings; without headings, by the side letter of the position (A1, A2 -> Seite A).
@@ -1264,7 +1266,6 @@ body.kb .searchbar { padding-bottom: 10px; }
     heroColor(r, (col) => { if (state.current === r) el.sheet.style.setProperty('--hero', col); });
     el.sheetBody.innerHTML = detailHTML(r);
     el.sheetBody.scrollTop = 0;
-    el.dTrash.hidden = !(r.k && r.id && loadAuth());
     openSheet(opener);
     loadTracks(r);
   }
@@ -1814,7 +1815,8 @@ body.kb .searchbar { padding-bottom: 10px; }
     el.rsheet.classList.remove('open');
     el.rsheet.setAttribute('aria-hidden', 'true');
     el.rScrim.classList.remove('show');
-    if (el.sheet.classList.contains('open') && !el.dTrash.hidden) el.dTrash.focus({ preventScroll: true });
+    const trash = $('#dTrash', el.sheetBody);
+    if (el.sheet.classList.contains('open') && trash) trash.focus({ preventScroll: true });
   }
   function removeErrorText(e) {
     if (e.kind === 'unsure') return 'Die Verbindung zu Discogs ist abgebrochen. Ob es entfernt wurde, siehst du nach dem nächsten Synchronisieren.';
