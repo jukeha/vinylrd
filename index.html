@@ -230,6 +230,9 @@ body.kb .searchbar { padding-bottom: 10px; }
 .a-row .s-text small { white-space: normal; line-height: 1.4; margin-top: 4px; }
 .a-row .s-year { font-size: 15px; font-weight: 700; color: var(--ink); }
 .a-row .s-text .a-badge { display: inline-block; width: auto; white-space: nowrap; margin-top: 6px; padding: 3px 9px; border-radius: 10px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink); }
+.a-row .s-text .a-badge.soft { border-color: var(--hair); color: var(--muted); font-weight: 500; white-space: normal; }
+.a-have { margin: 2px 0 16px; padding: 14px 16px; border-radius: 16px; background: var(--tile); }
+.a-have p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; }
 .a-head { display: flex; align-items: center; gap: 16px; }
 .a-head .cover { width: 120px; flex: none; border-radius: 4px; }
 .a-head h3 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
@@ -291,6 +294,7 @@ body.kb .searchbar { padding-bottom: 10px; }
 .d-title { margin: 22px 0 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .d-artist { margin: 4px 0 0; font-size: 17px; font-weight: 500; color: rgba(255,255,255,.8); }
 .d-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.d-copies { margin: 14px 0 0; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.85); }
 .d-chips span { padding: 6px 12px; border-radius: 14px; background: rgba(0,0,0,.25); font-size: 14px; font-weight: 600; }
 .d-sec h3 { margin: 26px 0 10px 4px; font-size: 19px; font-weight: 700; }
 .d-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 26px 4px 10px; }
@@ -317,6 +321,25 @@ body.kb .searchbar { padding-bottom: 10px; }
 @keyframes pulse { to { opacity: .45; } }
 
 /* ---------- toast ---------- */
+.sheet-trash { position: absolute; top: 12px; right: calc(66px + var(--sr)); z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 22px; background: rgba(0,0,0,.3); color: #fff; display: grid; place-items: center; }
+.sheet-trash[hidden] { display: none; }
+.sheet-trash svg.i { width: 19px; height: 19px; }
+/* remove one copy */
+.r-scrim { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.r-scrim.show { opacity: 1; pointer-events: auto; }
+.rsheet { z-index: 56; }
+.rsheet .sheet-body { padding-top: 4px; }
+.rsheet h2 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; }
+.r-what { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.r-what .cover { width: 64px; flex: none; }
+.r-what .cover .ph { font-size: 9px; padding: 8%; }
+.r-what b { display: block; font-size: 17px; }
+.r-what span { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+.rsheet .d-group { margin-top: 16px; }
+.r-keep { margin: 14px 4px 0; font-size: 15px; line-height: 1.45; }
+.r-warn { margin: 10px 4px 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.danger { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; border: 0; border-radius: 26px; background: #c8402f; color: #fff; font: 700 17px var(--font); }
+.danger svg.i { width: 18px; height: 18px; }
 .toast { position: fixed; left: 50%; bottom: calc(var(--fab-bottom) + 70px + var(--kb)); z-index: 70; width: max-content; max-width: min(calc(100vw - 32px), 420px); padding: 12px 16px; border-radius: 14px; background: var(--toast); color: var(--toast-ink); font-size: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.25); transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s var(--ease); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -461,8 +484,16 @@ body.kb .searchbar { padding-bottom: 10px; }
 <section class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
   <div class="grabber" aria-hidden="true"></div>
   <button class="sheet-close" type="button" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <button class="sheet-trash" id="dTrash" type="button" data-act="remove" aria-label="Dieses Exemplar entfernen" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6 18 20a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
   <div class="sheet-body" id="sheetBody"></div>
 </section>
+
+<div class="r-scrim" id="rScrim"></div>
+<section class="sheet rsheet" id="rsheet" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="rTitle" aria-describedby="rWarn" aria-hidden="true">
+  <div class="grabber" aria-hidden="true"></div>
+  <div class="sheet-body" id="rBody"></div>
+</section>
+<p class="sr" id="srStatus" role="status" aria-live="polite"></p>
 
 <section class="sheet fsheet" id="fsheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="fTitle" aria-hidden="true">
   <div class="grabber" aria-hidden="true"></div>
@@ -538,6 +569,7 @@ body.kb .searchbar { padding-bottom: 10px; }
     setupForm: $('#setupForm'), fUser: $('#fUser'), fToken: $('#fToken'), formErr: $('#formErr'), forget: $('#btnForget'), setupBack: $('#setupBack'),
     syncSketch: $('#syncSketch'), syncCount: $('#syncCount'), syncBar: $('#syncBar span'), syncPage: $('#syncPage'),
     fab: $('#fab'), backdrop: $('#backdrop'), sheet: $('#sheet'), sheetBody: $('#sheetBody'), toast: $('#toast'),
+    dTrash: $('#dTrash'), rsheet: $('#rsheet'), rBody: $('#rBody'), rScrim: $('#rScrim'), srStatus: $('#srStatus'),
     asheet: $('#asheet'), aBody: $('#aBody'), aTitle: $('#aTitle'), aBack: $('#aBack'), scanFile: $('#scanFile'),
     sCredit: $('#sCredit'), fCredit: $('#fCredit'),
   };
@@ -578,6 +610,8 @@ body.kb .searchbar { padding-bottom: 10px; }
     return {
       k: it.instance_id,
       id: it.id ?? b.id,
+      fo: Number(it.folder_id) || 0,
+      m: Number(b.master_id) || 0,
       u: typeof b.resource_url === 'string' ? b.resource_url : '',
       a: artistString(b.artists),
       t: String(b.title || ''),
@@ -730,6 +764,14 @@ body.kb .searchbar { padding-bottom: 10px; }
       } catch (e) {
         if (e.kind !== 'http' || e.status === 401) throw e;
       }
+      // Folder names, for the folder of each copy; not fatal either.
+      const folders = {};
+      try {
+        const fj = await api(`${base}/collection/folders`, auth);
+        for (const f of fj.folders || []) if (Number(f.id) > 0) folders[f.id] = String(f.name || '');
+      } catch (e) {
+        if (e.status === 401) throw e;
+      }
       await sleep(PAGE_DELAY_MS);
 
       const items = [];
@@ -744,7 +786,7 @@ body.kb .searchbar { padding-bottom: 10px; }
         if (page <= pages) await sleep(PAGE_DELAY_MS);
       } while (page <= pages);
 
-      const data = { v: 1, user: auth.user, syncedAt: Date.now(), fields, items };
+      const data = { v: 1, user: auth.user, syncedAt: Date.now(), fields, folders, items };
       setData(data);
       const saved = persistData(data);
       ok = true;
@@ -1124,7 +1166,10 @@ body.kb .searchbar { padding-bottom: 10px; }
   function detailHTML(r) {
     const names = (state.data && state.data.fields) || {};
     const rows = (list) => `<div class="d-group">${list.map(([k, v]) => `<div class="d-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('')}</div>`;
-    const facts = [['Label', r.l], ['Katalognummer', r.c], ['Format', r.f], ['Genre', r.g.join(', ')], ['Stil', r.s.join(', ')], ['Hinzugefügt', fmtDate(r.d)]]
+    const folders = (state.data && state.data.folders) || null;
+    const folder = folders && r.fo ? folders[r.fo] || (r.fo === 1 ? 'Uncategorized' : '') : '';
+    const copies = r.id ? state.items.filter((x) => Number(x.id) === Number(r.id)).length : 0;
+    const facts = [['Label', r.l], ['Katalognummer', r.c], ['Format', r.f], ['Genre', r.g.join(', ')], ['Stil', r.s.join(', ')], ['Ordner', folder], ['Hinzugefügt', fmtDate(r.d)]]
       .filter(([, v]) => v !== '' && v != null);
     let media = null, sleeve = null;
     const notes = [];
@@ -1146,6 +1191,7 @@ body.kb .searchbar { padding-bottom: 10px; }
         <h2 class="d-title" id="dTitle">${esc(r.t)}</h2>
         <p class="d-artist">${esc(r.a)}</p>
         ${chips.length ? `<div class="d-chips">${chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
+        ${copies > 1 ? `<p class="d-copies">${copies} Exemplare in deiner Sammlung</p>` : ''}
       </div>
       <section class="d-sec"><h3>Details</h3>${rows(facts)}</section>
       ${personal}
@@ -1218,6 +1264,7 @@ body.kb .searchbar { padding-bottom: 10px; }
     heroColor(r, (col) => { if (state.current === r) el.sheet.style.setProperty('--hero', col); });
     el.sheetBody.innerHTML = detailHTML(r);
     el.sheetBody.scrollTop = 0;
+    el.dTrash.hidden = !(r.k && r.id && loadAuth());
     openSheet(opener);
     loadTracks(r);
   }
@@ -1405,7 +1452,15 @@ body.kb .searchbar { padding-bottom: 10px; }
       img: goodImg(x.cover_image) || goodImg(x.thumb),
       thumb: goodImg(x.thumb) || goodImg(x.cover_image),
       owned: state.items.some((r) => Number(r.id) === id),
+      m: Number(x.master_id) || 0,
     };
+  }
+  // the copy in the collection for a pressing: the same release, else another pressing of the same album
+  function haveFor(p) {
+    const same = state.items.find((r) => Number(r.id) === p.id);
+    if (same) return { kind: 'same', r: same };
+    const other = p.m ? state.items.find((r) => r.m === p.m) : null;
+    return other ? { kind: 'other', r: other } : null;
   }
   function scanHTML() {
     const s = scan, err = `<p class="a-err" id="aErr" role="alert">${esc(s.err)}</p>`;
@@ -1450,12 +1505,21 @@ body.kb .searchbar { padding-bottom: 10px; }
           <p class="a-text">Discogs kennt dazu keine Platte.${q.kind === 'barcode' ? ' Manche Pressungen sind dort ohne Barcode eingetragen.' : ''}</p>
           <div class="a-stack">${q.kind === 'barcode' ? '<button class="primary a-wide" type="button" data-act="scan-text">Mit Katalognummer oder Titel suchen</button>' : ''}
           <button class="secondary a-wide" type="button" data-act="scan-back">${q.kind === 'barcode' ? 'Nummer prüfen' : 'Anders suchen'}</button></div>`;
+        const owned = s.results.map(haveFor).find((h) => h && h.kind === 'same');
+        const knowsAlbums = state.items.some((r) => r.m !== undefined);
         return `
           <p class="a-sub">${what}</p>
+          ${owned ? `<div class="a-have"><p><b>Diese Platte hast du schon.</b> ${esc(owned.r.t)} von ${esc(owned.r.a)} ist in deiner Sammlung und wird nicht noch einmal hinzugefügt.</p>
+            <button class="secondary a-wide" type="button" data-act="scan-show" data-k="${esc(owned.r.k)}">In der Sammlung anzeigen</button></div>` : ''}
           <p class="a-text">Wähle die Pressung, die du in der Hand hast. Katalognummer und Land stehen meist auf der Rückseite oder dem Etikett.</p>
-          <ul class="a-list">${s.results.map((p, i) => `<li><button class="a-row" type="button" data-pick="${i}">${coverHTML({ id: p.id, t: p.t, img: p.thumb, a: p.a }, false)}
-            <span class="s-text"><b>${esc(p.t)}</b><span>${esc(p.a)}</span><small>${esc([p.l, p.c].filter(Boolean).join(', '))}<br>${esc([p.f, p.land].filter(Boolean).join(', '))}</small>${p.owned ? '<span class="a-badge">In deiner Sammlung</span>' : ''}</span>
-            <span class="s-year">${p.y || ''}</span></button></li>`).join('')}</ul>
+          <ul class="a-list">${s.results.map((p, i) => {
+            const h = haveFor(p);
+            const badge = !h ? '' : h.kind === 'same' ? '<span class="a-badge">Schon in deiner Sammlung</span>' : '<span class="a-badge soft">Andere Pressung in deiner Sammlung</span>';
+            return `<li><button class="a-row" type="button" data-pick="${i}">${coverHTML({ id: p.id, t: p.t, img: p.thumb, a: p.a }, false)}
+            <span class="s-text"><b>${esc(p.t)}</b><span>${esc(p.a)}</span><small>${esc([p.l, p.c].filter(Boolean).join(', '))}<br>${esc([p.f, p.land].filter(Boolean).join(', '))}</small>${badge}</span>
+            <span class="s-year">${p.y || ''}</span></button></li>`;
+          }).join('')}</ul>
+          ${!knowsAlbums && state.items.length ? '<p class="a-note">Andere Pressungen desselben Albums erkennt die App nach dem nächsten Synchronisieren.</p>' : ''}
           ${q.kind === 'barcode' ? '<button class="a-link" type="button" data-act="scan-text">Nicht dabei? Mit Katalognummer oder Titel suchen</button>' : ''}
           <p class="credit">${credit(page)}</p>`;
       }
@@ -1464,10 +1528,17 @@ body.kb .searchbar { padding-bottom: 10px; }
         const p = s.pick;
         const rows = [['Label', p.l], ['Katalognummer', p.c], ['Format', p.f], ['Land', p.land], ['Jahr', p.y || '']].filter(([, v]) => v !== '' && v != null);
         const busy = s.step === 'adding';
+        const h = haveFor(p);
+        if (h && h.kind === 'same') return `
+          <div class="a-head">${coverHTML({ id: p.id, t: p.t, img: p.img, a: p.a }, false, 'Cover von ' + p.t)}<div><h3>${esc(p.t)}</h3><p>${esc(p.a)}</p></div></div>
+          <div class="d-group">${rows.map(([k, v]) => `<div class="d-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('')}</div>
+          <p class="a-text">Diese Pressung ist schon in deiner Sammlung. Ein zweites Exemplar fügt die App nicht hinzu.</p>
+          <div class="a-stack"><button class="primary a-wide" type="button" data-act="scan-show" data-k="${esc(h.r.k)}">In der Sammlung anzeigen</button></div>
+          <p class="credit">${credit(`https://www.discogs.com/release/${encodeURIComponent(p.id)}`)}</p>`;
         return `
           <div class="a-head">${coverHTML({ id: p.id, t: p.t, img: p.img, a: p.a }, false, 'Cover von ' + p.t)}<div><h3>${esc(p.t)}</h3><p>${esc(p.a)}</p></div></div>
           <div class="d-group">${rows.map(([k, v]) => `<div class="d-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('')}</div>
-          ${p.owned ? '<p class="a-note">Diese Pressung ist schon in deiner Sammlung. Hinzufügen legt ein zweites Exemplar an.</p>' : ''}
+          ${h ? `<p class="a-note"><b>Du hast schon eine andere Pressung dieses Albums:</b> ${esc([h.r.l, h.r.c, h.r.y || ''].filter(Boolean).join(', '))}. Füge diese nur hinzu, wenn du beide hast.</p>` : ''}
           <p class="a-note">Sie kommt in deine Discogs-Sammlung, in den Ordner „Uncategorized“. Zustand und Notizen trägst du danach auf discogs.com ein.</p>
           ${err}
           <div class="a-stack">${busy ? '<p class="a-busy">Wird hinzugefügt …</p>' : `<button class="primary a-wide a-big" type="button" data-act="scan-add">${ICON_PLUS}Zur Sammlung hinzufügen</button>`}</div>
@@ -1480,9 +1551,10 @@ body.kb .searchbar { padding-bottom: 10px; }
     const s = scan;
     const titles = { start: 'Platte hinzufügen', text: 'Platte suchen', reading: 'Platte hinzufügen', read: 'Platte hinzufügen', unreadable: 'Nicht erkannt',
       searching: 'Platte hinzufügen', confirm: 'Hinzufügen?', adding: 'Hinzufügen?' };
+    const same = s.step === 'confirm' && s.pick && haveFor(s.pick);
     el.aTitle.textContent = s.step === 'results'
       ? (s.results.length ? `${s.results.length} ${s.results.length === 1 ? 'Pressung' : 'Pressungen'}` : 'Nichts gefunden')
-      : titles[s.step] || 'Platte hinzufügen';
+      : same && same.kind === 'same' ? 'Schon da' : titles[s.step] || 'Platte hinzufügen';
     el.aBack.hidden = !['text', 'results', 'confirm'].includes(s.step);
     el.aBody.innerHTML = scanHTML();
     el.aBody.scrollTop = 0;
@@ -1575,6 +1647,8 @@ body.kb .searchbar { padding-bottom: 10px; }
   async function scanAdd() {
     const p = scan.pick, auth = loadAuth();
     if (!p || !auth || scan.step === 'adding') return;
+    const have = haveFor(p);
+    if (have && have.kind === 'same') { renderScan(); return; }
     if (!navigator.onLine) { scan.err = errorText(new ApiError('offline')); renderScan(); return; }
     scanGo('adding');
     const base = `${API}/users/${encodeURIComponent(auth.user)}`;
@@ -1603,10 +1677,14 @@ body.kb .searchbar { padding-bottom: 10px; }
     setData(data);
     const saved = persistData(data);
     closeScan();
-    const at = state.view.findIndex((r) => r.k === item.k);
+    showInFlow(item.k);
+    toast(saved ? `${item.t} ist jetzt in deiner Sammlung.` : `${item.t} ist in deiner Sammlung. ${errorText(new ApiError('quota'))}`, saved ? 3600 : 6000);
+  }
+  function showInFlow(k) {
+    let at = state.view.findIndex((r) => String(r.k) === String(k));
+    if (at < 0 && state.genre) { state.genre = ''; applyView(); at = state.view.findIndex((r) => String(r.k) === String(k)); }
     if (viewNow !== 'all') show('all');
     requestAnimationFrame(() => requestAnimationFrame(() => flowOpen(Math.max(0, at))));
-    toast(saved ? `${item.t} ist jetzt in deiner Sammlung.` : `${item.t} ist in deiner Sammlung. ${errorText(new ApiError('quota'))}`, saved ? 3600 : 6000);
   }
   el.scanFile.addEventListener('change', onPhoto);
   el.aBody.addEventListener('submit', (e) => {
@@ -1631,6 +1709,150 @@ body.kb .searchbar { padding-bottom: 10px; }
     scan.pick = scan.results[Number(b.dataset.pick)];
     if (scan.pick) scanGo('confirm');
   });
+
+
+  // ---------- Remove one copy ----------
+  // Discogs is asked first about this copy (it may have moved or gone), the delete is sent once.
+  const rem = { r: null, step: 'idle', info: null, err: '', token: 0 };
+  function announce(text) {
+    el.srStatus.textContent = '';
+    setTimeout(() => { el.srStatus.textContent = text; }, 60);
+  }
+  function isToday(iso) {
+    const t = Date.parse(iso);
+    return !!t && new Date(t).toDateString() === new Date().toDateString();
+  }
+  function copyNotes(inst) {
+    const names = (state.data && state.data.fields) || {};
+    const list = (Array.isArray(inst.notes) ? inst.notes : []).filter((n) => n && String(n.value ?? '').trim());
+    if (!list.length) return '';
+    return list.map((n) => {
+      const name = names[n.field_id] || '';
+      const k = /media/i.test(name) ? 'Platte' : /sleeve/i.test(name) ? 'Hülle' : 'Notiz';
+      return `${k}: ${String(n.value).trim()}`;
+    }).join(', ');
+  }
+  function folderLabel(id, folders) {
+    return (folders && folders[id]) || (Number(id) === 1 ? 'Uncategorized' : '');
+  }
+  function removeOpen() {
+    return el.rsheet.classList.contains('open');
+  }
+  function removeHTML() {
+    const r = rem.r, s = rem.step;
+    const head = `<h2 id="rTitle">Dieses Exemplar entfernen?</h2>
+      <div class="r-what">${coverHTML(r, false)}<div><b>${esc(r.t)}</b><span>${esc([r.a, r.l, r.c].filter(Boolean).join(', '))}</span></div></div>`;
+    const err = `<p class="a-err" role="alert">${esc(rem.err)}</p>`;
+    const cancel = '<button class="secondary a-wide" type="button" data-act="remove-cancel">Abbrechen</button>';
+    if (s === 'checking') return `${head}<p class="a-busy" id="rWarn">Bei Discogs wird nachgesehen …</p><div class="a-stack">${cancel}</div>`;
+    if (s === 'gone') return `${head}<p class="r-keep" id="rWarn">Dieses Exemplar ist auf Discogs schon nicht mehr in deiner Sammlung. Synchronisiere, damit die Liste wieder stimmt.</p>
+      <div class="a-stack"><button class="primary a-wide" type="button" data-act="remove-sync">Jetzt synchronisieren</button>${cancel}</div>`;
+    if (s === 'error') return `${head}<p class="r-keep" id="rWarn">${esc(rem.err)}</p>
+      <div class="a-stack"><button class="primary a-wide" type="button" data-act="remove">Nochmal versuchen</button>${cancel}</div>`;
+    const { me, others, folders } = rem.info;
+    const rows = [['Hinzugefügt', fmtDate(me.date_added) + (isToday(me.date_added) ? ', heute' : '')], ['Ordner', folderLabel(me.folder_id, folders)],
+      ['Zustand und Notizen', copyNotes(me) || 'keine']].filter(([, v]) => v);
+    let keep = 'Danach ist diese Platte nicht mehr in deiner Sammlung.';
+    if (others.length === 1) {
+      const o = others[0], f = folderLabel(o.folder_id, folders);
+      keep = `Das andere Exemplar bleibt in deiner Sammlung, hinzugefügt am ${fmtDate(o.date_added)}${f ? `, Ordner „${f}“` : ''}${copyNotes(o) ? ', mit Zustand und Notizen' : ''}.`;
+    } else if (others.length > 1) keep = `Die anderen ${others.length} Exemplare bleiben in deiner Sammlung.`;
+    const busy = s === 'removing';
+    return `${head}
+      <div class="d-group">${rows.map(([k, v]) => `<div class="d-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('')}</div>
+      <p class="r-keep">${esc(keep)}</p>
+      <p class="r-warn" id="rWarn">Das lässt sich nicht rückgängig machen. Es wird auch auf discogs.com entfernt.</p>
+      ${err}
+      <div class="a-stack">${busy ? '<p class="a-busy">Wird entfernt …</p>'
+        : `<button class="danger" type="button" data-act="remove-go">${TRASH_ICON}Entfernen</button>${cancel}`}</div>`;
+  }
+  const TRASH_ICON = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6 18 20a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+  function renderRemove() {
+    el.rBody.innerHTML = removeHTML();
+  }
+  async function openRemove() {
+    const r = state.current, auth = loadAuth();
+    if (!r || !r.k || !r.id || !auth) return;
+    const my = ++rem.token;
+    Object.assign(rem, { r, step: 'checking', info: null, err: '' });
+    renderRemove();
+    if (!removeOpen()) {
+      el.rScrim.classList.add('show');
+      el.rsheet.classList.add('open');
+      el.rsheet.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => el.rsheet.focus({ preventScroll: true }));
+    }
+    if (!navigator.onLine) { rem.step = 'error'; rem.err = errorText(new ApiError('offline')); renderRemove(); return; }
+    const base = `${API}/users/${encodeURIComponent(auth.user)}`;
+    try {
+      const j = await api(`${base}/collection/releases/${encodeURIComponent(r.id)}`, auth);
+      let folders = (state.data && state.data.folders) || null;
+      if (!folders || !Object.keys(folders).length) {
+        folders = {};
+        try {
+          const fj = await api(`${base}/collection/folders`, auth);
+          for (const f of fj.folders || []) if (Number(f.id) > 0) folders[f.id] = String(f.name || '');
+        } catch {}
+      }
+      if (my !== rem.token) return;
+      const list = Array.isArray(j.releases) ? j.releases : [];
+      const me = list.find((x) => String(x.instance_id) === String(r.k));
+      if (!me) { rem.step = 'gone'; renderRemove(); return; }
+      rem.info = { me, others: list.filter((x) => x !== me), folders };
+      rem.step = 'confirm';
+      renderRemove();
+    } catch (e) {
+      if (my !== rem.token) return;
+      rem.step = 'error';
+      rem.err = e.status === 404 ? 'Discogs kennt diese Platte in deiner Sammlung nicht mehr. Synchronisiere, damit die Liste wieder stimmt.' : errorText(e);
+      renderRemove();
+    }
+  }
+  function closeRemove() {
+    if (!removeOpen() || rem.step === 'removing') return;
+    rem.token += 1;
+    el.rsheet.classList.remove('open');
+    el.rsheet.setAttribute('aria-hidden', 'true');
+    el.rScrim.classList.remove('show');
+    if (el.sheet.classList.contains('open') && !el.dTrash.hidden) el.dTrash.focus({ preventScroll: true });
+  }
+  function removeErrorText(e) {
+    if (e.kind === 'unsure') return 'Die Verbindung zu Discogs ist abgebrochen. Ob es entfernt wurde, siehst du nach dem nächsten Synchronisieren.';
+    if (e.status === 401 || e.status === 403) return 'Discogs hat das Entfernen abgelehnt. Gehört der Token zu diesem Benutzernamen?';
+    if (e.status === 404) return 'Dieses Exemplar gibt es auf Discogs nicht mehr. Synchronisiere, damit die Liste wieder stimmt.';
+    return 'Nichts wurde entfernt. ' + errorText(e);
+  }
+  async function removeGo() {
+    if (rem.step !== 'confirm' || !rem.info) return;
+    const auth = loadAuth(), r = rem.r, me = rem.info.me;
+    if (!auth) return;
+    if (!navigator.onLine) { rem.err = errorText(new ApiError('offline')); renderRemove(); return; }
+    rem.step = 'removing';
+    rem.err = '';
+    renderRemove();
+    const base = `${API}/users/${encodeURIComponent(auth.user)}`;
+    try {
+      await api(`${base}/collection/folders/${encodeURIComponent(me.folder_id)}/releases/${encodeURIComponent(r.id)}/instances/${encodeURIComponent(me.instance_id)}`, auth, 0, 'DELETE');
+    } catch (e) {
+      rem.step = 'confirm';
+      rem.err = removeErrorText(e);
+      renderRemove();
+      return;
+    }
+    // gone on Discogs: take it out here as well and stay where it was in the coverflow
+    const at = state.view.findIndex((x) => String(x.k) === String(r.k));
+    const data = state.data;
+    data.items = (data.items || []).filter((x) => String(x.k) !== String(r.k));
+    rem.step = 'idle';
+    closeRemove();
+    closeSheet();
+    setData(data);
+    const saved = persistData(data);
+    if (viewNow === 'all' && state.view.length) requestAnimationFrame(() => flowOpen(Math.min(Math.max(0, at), state.view.length - 1)));
+    announce(`Ein Exemplar von ${r.t} entfernt.`);
+    if (!saved) toast(errorText(new ApiError('quota')), 6000);
+  }
+  el.rScrim.addEventListener('click', closeRemove);
 
   // ---------- Setup ----------
   function openSetup(push = true) {
@@ -1700,6 +1922,11 @@ body.kb .searchbar { padding-bottom: 10px; }
     else if (act === 'scan-start') { scanGo('start'); const i = $('#aNum', el.aBody); if (i) i.focus(); }
     else if (act === 'scan-text') { scanGo('text'); const i = $('#aTxt', el.aBody); if (i) i.focus(); }
     else if (act === 'scan-add') scanAdd();
+    else if (act === 'remove') openRemove();
+    else if (act === 'remove-go') removeGo();
+    else if (act === 'remove-cancel') closeRemove();
+    else if (act === 'remove-sync') { rem.step = 'idle'; closeRemove(); closeSheet(); sync(); }
+    else if (act === 'scan-show') { const k = b.dataset.k; closeScan(); showInFlow(k); }
   });
   // tap the middle cover (or its caption): details; tap a cover at the side: bring it to the middle
   el.flowTrack.addEventListener('scroll', flowSchedule, { passive: true });
@@ -1762,7 +1989,8 @@ body.kb .searchbar { padding-bottom: 10px; }
   $('.sheet-close', el.sheet).addEventListener('click', closeSheet);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (scanOpen()) { if (scan.step !== 'adding') closeScan(); }
+    if (removeOpen()) closeRemove();
+    else if (scanOpen()) { if (scan.step !== 'adding') closeScan(); }
     else if (el.fsheet.classList.contains('open')) closeFilter();
     else if (el.sheet.classList.contains('open')) closeSheet();
     else if (!['home', 'sync'].includes(viewNow) && !(viewNow === 'setup' && !loadAuth())) back();
