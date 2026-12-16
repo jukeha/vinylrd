@@ -1,8 +1,8 @@
 {
   "name": "vinyl RD",
   "short_name": "vinyl RD",
-  "description": "Deine Discogs-Sammlung als Plattenregal",
-  "lang": "de",
+  "description": "Your Discogs record collection as a record shelf",
+  "lang": "en",
   "id": "./",
   "start_url": "./",
   "scope": "./",
