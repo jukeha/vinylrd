@@ -52,7 +52,7 @@ async function servePage(event, url) {
     return cached;
   }
   const res = await network;
-  return res || new Response('<!doctype html><meta charset="utf-8"><title>Offline</title><body style="background:#000;color:#ede6d8;font:17px -apple-system,sans-serif;padding:60px 24px">Offline – bitte einmal mit Internet öffnen.</body>', {
+  return res || new Response('<!doctype html><meta charset="utf-8"><title>Offline</title><body style="background:#000;color:#ede6d8;font:17px -apple-system,sans-serif;padding:60px 24px">Offline – please open vinyl RD once with internet.</body>', {
     status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' },
   });
 }
